@@ -1,0 +1,61 @@
+name: RAG Ask & Live Eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode"
+        required: true
+        type: choice
+        options:
+          - ask
+          - eval
+        default: eval
+      question:
+        description: "Question (when mode = ask)"
+        required: false
+        default: "What is the initial response SLA for a P1 production outage?"
+      dry_run:
+        description: "Force dry-run mode"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Run RAG Assistant or Live Eval
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://api.openai.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+        run: |
+          FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAG="--dry-run"
+          fi
+          if [ "${{ inputs.mode }}" = "ask" ]; then
+            rag-ask "${{ inputs.question }}" $FLAG
+          else
+            rag-eval $FLAG --min-pass-rate 0.80
+          fi
+
+      - name: Upload Output Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-output-${{ github.run_id }}
+          path: output/

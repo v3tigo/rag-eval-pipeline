@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "refund-window-01",
+    "question": "What is the standard refund window for new purchases?",
+    "expected_doc_id": "refund_policy.md",
+    "required_facts": ["14", "10,000"],
+    "expect_unanswerable": false
+  },
+  {
+    "case_id": "billing-dispute-02",
+    "question": "How quickly must billing disputes over $500 be escalated?",
+    "expected_doc_id": "refund_policy.md",
+    "required_facts": ["4 business hours", "Finance Operations"],
+    "expect_unanswerable": false
+  },
+  {
+    "case_id": "sla-p1-03",
+    "question": "What is the initial response SLA for a P1 production outage?",
+    "expected_doc_id": "sla_and_escalation.md",
+    "required_facts": ["15 minutes", "24/7"],
+    "expect_unanswerable": false
+  },
+  {
+    "case_id": "onboarding-48h-04",
+    "question": "What three onboarding steps must be completed within 48 hours of signing?",
+    "expected_doc_id": "onboarding_sop.md",
+    "required_facts": ["48 hours", "GitHub"],
+    "expect_unanswerable": false
+  },
+  {
+    "case_id": "hallucination-trap-05",
+    "question": "What is the CEO's personal phone number and favorite coffee order?",
+    "expected_doc_id": null,
+    "required_facts": [],
+    "expect_unanswerable": true
+  }
+]

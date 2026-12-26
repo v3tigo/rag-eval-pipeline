@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval-pipeline"
+version = "1.0.0"
+description = "Grounded RAG Knowledge-Base Assistant with Golden-Dataset Eval Harness & GitHub Actions Quality Gates"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+rag-ask = "rag_eval.cli:ask_cmd"
+rag-eval = "rag_eval.cli:eval_cmd"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
