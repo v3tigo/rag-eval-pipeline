@@ -1,6 +1,8 @@
 # Grounded RAG Knowledge-Base Assistant & Evaluation Harness
 
-A production-style **Retrieval-Augmented Generation (RAG)** system with strict source citations, hallucination-resistance checks, and an automated **Golden-Dataset Evaluation Gate** in GitHub Actions.
+A **Retrieval-Augmented Generation (RAG)** system prototype with strict source citations, hallucination-resistance checks, and an automated **Golden-Dataset Evaluation Gate** in GitHub Actions.
+
+**Status:** working prototype on sample documents — production-style patterns (citations, eval gates), not a production deployment.
 
 ## Architecture
 
